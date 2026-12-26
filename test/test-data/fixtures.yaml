@@ -937,6 +937,20 @@ fixtures:
       expect: invalid
       cue-error: '_uniqueVectorIds."VEC-001": conflicting values "vectors[1]" and "vectors[0]"'
 
+  - files: [test/test-data/bad-vector-empty-applicability.yaml]
+    definition: '#VectorCatalog'
+    description: 'vector with empty applicability list'
+    schema:
+      expect: invalid
+      cue-error: 'vectors.0.applicability: incompatible list lengths'
+
+  - files: [test/test-data/bad-vector-empty-groups.yaml]
+    definition: '#VectorCatalog'
+    description: 'vector catalog with empty groups list'
+    schema:
+      expect: invalid
+      cue-error: 'groups: incompatible list lengths'
+
   - files: [test/test-data/bad-vector-empty-list.yaml]
     definition: '#VectorCatalog'
     description: 'vector catalog with empty vectors list'
@@ -958,12 +972,33 @@ fixtures:
       expect: invalid
       cue-error: '_groupValidation."0": invalid value ["prompt-injection"]'
 
+  - files: [test/test-data/bad-vector-missing-description.yaml]
+    definition: '#VectorCatalog'
+    description: 'vector missing description'
+    schema:
+      expect: invalid
+      cue-error: 'vectors.0.description: incomplete value string'
+
+  - files: [test/test-data/bad-vector-missing-group.yaml]
+    definition: '#VectorCatalog'
+    description: 'vector missing group'
+    schema:
+      expect: invalid
+      cue-error: 'vectors.0.group: incomplete value string'
+
   - files: [test/test-data/bad-vector-missing-id.yaml]
     definition: '#VectorCatalog'
     description: 'vector missing id'
     schema:
       expect: invalid
       cue-error: 'vectors.0.id: incomplete value string'
+
+  - files: [test/test-data/bad-vector-missing-title.yaml]
+    definition: '#VectorCatalog'
+    description: 'vector missing title'
+    schema:
+      expect: invalid
+      cue-error: 'vectors.0.title: incomplete value string'
 
   - files: [test/test-data/bad.json]
     definition: '#ControlCatalog'
