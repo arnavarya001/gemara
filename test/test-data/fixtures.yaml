@@ -447,6 +447,20 @@ fixtures:
       expect: invalid
       cue-error: '_uniqueGuidelineIds."AIR-PREV-001": conflicting values "guidelines[1]" and "guidelines[0]"'
 
+  - files: [test/test-data/bad-guidance-empty-exemptions.yaml]
+    definition: '#GuidanceCatalog'
+    description: 'guidance catalog with empty exemptions list'
+    schema:
+      expect: invalid
+      cue-error: 'exemptions: incompatible list lengths'
+
+  - files: [test/test-data/bad-guidance-empty-groups.yaml]
+    definition: '#GuidanceCatalog'
+    description: 'guidance catalog with empty groups list'
+    schema:
+      expect: invalid
+      cue-error: 'groups: incompatible list lengths'
+
   - files: [test/test-data/bad-guidance-empty-list.yaml]
     definition: '#GuidanceCatalog'
     description: 'guidance catalog with empty guidelines list'
@@ -461,6 +475,13 @@ fixtures:
       expect: invalid
       cue-error: 'guidelines.0.recommendations: incompatible list lengths'
 
+  - files: [test/test-data/bad-guidance-empty-statements.yaml]
+    definition: '#GuidanceCatalog'
+    description: 'guideline with empty statements list'
+    schema:
+      expect: invalid
+      cue-error: 'guidelines.0.statements: incompatible list lengths'
+
   - files: [test/test-data/bad-guidance-invalid-applicability.yaml]
     definition: '#GuidanceCatalog'
     description: 'guideline with invalid applicability'
@@ -474,6 +495,20 @@ fixtures:
     schema:
       expect: invalid
       cue-error: '_groupValidation."0": invalid value ["PREV"]'
+
+  - files: [test/test-data/bad-guidance-invalid-type.yaml]
+    definition: '#GuidanceCatalog'
+    description: 'guidance catalog with an invalid type'
+    schema:
+      expect: invalid
+      cue-error: 'type: 4 errors in empty disjunction'
+
+  - files: [test/test-data/bad-guidance-missing-objective.yaml]
+    definition: '#GuidanceCatalog'
+    description: 'guideline missing required objective'
+    schema:
+      expect: invalid
+      cue-error: 'guidelines.0.objective: incomplete value string'
 
   - files: [test/test-data/bad-guidance-missing-title.yaml]
     definition: '#GuidanceCatalog'
