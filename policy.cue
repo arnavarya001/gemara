@@ -216,10 +216,20 @@ import "list"
 	"accepted-values"?: [string, ...string] @go(AcceptedValues)
 }
 
+// Exclusion identifies an entry from an imported catalog or guidance document that this policy leaves out, with the reason for the exclusion.
+#Exclusion: {
+	// id is the id of the excluded control, assessment requirement, guideline, or statement
+	id: string
+
+	// rationale explains why this policy excludes the entry
+	rationale: string
+}
+
 // GuidanceImport defines how to import guidance documents with optional exclusions and constraints.
 #GuidanceImport: {
 	"reference-id": string @go(ReferenceId)
-	exclusions?: [string, ...string]
+	// exclusions lists the guideline and statement IDs from the imported guidance document that this policy leaves out, each with its rationale
+	exclusions?: [#Exclusion, ...#Exclusion]
 	// Constraints allow policy authors to define ad hoc minimum requirements (e.g., "review at least annually").
 	constraints?: [#Constraint, ...#Constraint]
 }
@@ -227,8 +237,8 @@ import "list"
 // CatalogImport defines how to import control catalogs with optional exclusions and constraints.
 #CatalogImport: {
 	"reference-id": string @go(ReferenceId)
-	// exclusions lists the control and assessment requirement IDs from the imported catalog that this policy leaves out
-	exclusions?: [string, ...string]
+	// exclusions lists the control and assessment requirement IDs from the imported catalog that this policy leaves out, each with its rationale
+	exclusions?: [#Exclusion, ...#Exclusion]
 	constraints?: [#Constraint, ...#Constraint]
 	// applicability selects the applicability groups to adopt from this imported catalog. Each ID must match
 	// an entry in the catalog's metadata."applicability-groups". A requirement is in play when any of its

@@ -650,6 +650,13 @@ fixtures:
       expect: invalid
       cue-error: 'imports.catalogs.0.applicability: incompatible list lengths'
 
+  - files: [test/test-data/bad-policy-exclusion-missing-rationale.yaml]
+    definition: '#Policy'
+    description: 'catalog import exclusion with no rationale'
+    schema:
+      expect: invalid
+      cue-error: 'imports.catalogs.0.exclusions.0.rationale: incomplete value string'
+
   - files: [test/test-data/bad-policy-invalid-scope.yaml]
     definition: '#Policy'
     description: 'policy with a dimension directly under scope instead of in or out'
@@ -1207,6 +1214,12 @@ fixtures:
   - files: [test/test-data/good-policy-applicability-groups.yaml]
     definition: '#Policy'
     description: 'policy adopting an applicability group from an imported catalog'
+    schema:
+      expect: ok
+
+  - files: [test/test-data/good-policy-exclusions.yaml]
+    definition: '#Policy'
+    description: 'policy excluding imported catalog and guidance entries with rationales'
     schema:
       expect: ok
 

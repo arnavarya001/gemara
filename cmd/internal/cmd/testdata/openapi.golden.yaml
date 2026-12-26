@@ -561,9 +561,9 @@ components:
           minItems: 1
           type: array
         exclusions:
-          description: exclusions lists the control and assessment requirement IDs from the imported catalog that this policy leaves out
+          description: exclusions lists the control and assessment requirement IDs from the imported catalog that this policy leaves out, each with its rationale
           items:
-            type: string
+            $ref: "#/components/schemas/Exclusion"
           minItems: 1
           type: array
         reference-id:
@@ -1119,6 +1119,20 @@ components:
       description: "EvidenceType says what kind of thing a piece of evidence is. It is open, and\ntakes one of three forms:\n\n  - A Gemara artifact type (e.g. EvaluationLog, EnforcementLog), when the evidence\n    is a Gemara artifact. Tools rely on this to validate the content and follow\n    the chain into it.\n  - A URI naming the published format the content follows, when there is one\n    (e.g. an SBOM or provenance format), so a tool can choose how to interpret it.\n  - Otherwise a short plain label (e.g. api-response). This is a label for a\n    reader only; nothing depends on its value."
       type: string
       x-status: stable
+    Exclusion:
+      description: Exclusion identifies an entry from an imported catalog or guidance document that this policy leaves out, with the reason for the exclusion.
+      properties:
+        id:
+          description: id is the id of the excluded control, assessment requirement, guideline, or statement
+          type: string
+        rationale:
+          description: rationale explains why this policy excludes the entry
+          type: string
+      required:
+      - id
+      - rationale
+      type: object
+      x-status: experimental
     Exemption:
       description: Exemption describes a single scenario where the catalog is not applicable
       properties:
@@ -1206,8 +1220,9 @@ components:
           minItems: 1
           type: array
         exclusions:
+          description: exclusions lists the guideline and statement IDs from the imported guidance document that this policy leaves out, each with its rationale
           items:
-            type: string
+            $ref: "#/components/schemas/Exclusion"
           minItems: 1
           type: array
         reference-id:
