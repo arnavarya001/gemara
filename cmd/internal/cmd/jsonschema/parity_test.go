@@ -36,6 +36,12 @@ type fixtureManifest struct {
 // rule they violate. The test fails if any listed fixture is actually rejected by JSON
 // Schema (meaning the entry is stale) or if any unlisted bad fixture passes.
 var cueOnlyBadFixtures = map[string]string{
+	// Datetime format rules: CUE time.Format rejects malformed date-time values that
+	// the JSON Schema validator accepts.
+	"test/test-data/bad-metadata-date-impossible.yaml": "datetime format: CUE time.Format rejects impossible calendar values",
+	"test/test-data/bad-metadata-date-no-offset.yaml":  "datetime format: CUE time.Format requires a UTC offset",
+	"test/test-data/bad-metadata-date-plain-date.yaml": "datetime format: CUE time.Format requires a time and UTC offset",
+
 	// Uniqueness rules: CUE enforces unique IDs/ranks via struct keys or comprehensions.
 	"test/test-data/bad-audit-log-evidence-id-repeated-in-list.yaml":      "uniqueness: duplicate evidence id within one evidence list",
 	"test/test-data/bad-audit-log-evidence-id-reused.yaml":                "uniqueness: one evidence id naming different items across results",

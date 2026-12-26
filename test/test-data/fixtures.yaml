@@ -545,6 +545,27 @@ fixtures:
       expect: invalid
       cue-error: 'mappings.0.targets.0.strength: conflicting values 5.5 and int'
 
+  - files: [test/test-data/bad-metadata-date-impossible.yaml]
+    definition: '#Metadata'
+    description: 'metadata date with impossible calendar values'
+    schema:
+      expect: invalid
+      cue-error: 'date: invalid value "2026-13-45T99:99:99Z"'
+
+  - files: [test/test-data/bad-metadata-date-no-offset.yaml]
+    definition: '#Metadata'
+    description: 'metadata date with no UTC offset'
+    schema:
+      expect: invalid
+      cue-error: 'date: invalid value "2026-11-18T10:30:00"'
+
+  - files: [test/test-data/bad-metadata-date-plain-date.yaml]
+    definition: '#Metadata'
+    description: 'metadata date with no time or offset'
+    schema:
+      expect: invalid
+      cue-error: 'date: invalid value "2026-11-18"'
+
   - files: [test/test-data/bad-metadata-duplicate-applicability-group.yaml]
     definition: '#ControlCatalog'
     description: 'control catalog with duplicate applicability group id'

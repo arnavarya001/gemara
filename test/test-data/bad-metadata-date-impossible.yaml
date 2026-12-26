@@ -1,0 +1,10 @@
+id: BAD-METADATA-DATE-IMPOSSIBLE
+type: ControlCatalog
+gemara-version: "1.1.0"
+version: "1.0.0"
+description: metadata date with impossible calendar values
+author:
+  id: test
+  name: Test
+  type: Human
+date: "2026-13-45T99:99:99Z"
