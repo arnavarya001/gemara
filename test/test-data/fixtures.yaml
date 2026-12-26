@@ -755,6 +755,13 @@ fixtures:
       expect: invalid
       cue-error: '_uniquePrinciplesIds."PRIN-001": conflicting values "principles[1]" and "principles[0]"'
 
+  - files: [test/test-data/bad-principle-empty-groups.yaml]
+    definition: '#PrincipleCatalog'
+    description: 'principle catalog with empty groups list'
+    schema:
+      expect: invalid
+      cue-error: 'groups: incompatible list lengths'
+
   - files: [test/test-data/bad-principle-empty-list.yaml]
     definition: '#PrincipleCatalog'
     description: 'principle catalog with empty principles list'
@@ -775,6 +782,27 @@ fixtures:
     schema:
       expect: invalid
       cue-error: 'principles.0.description: incomplete value string'
+
+  - files: [test/test-data/bad-principle-missing-group.yaml]
+    definition: '#PrincipleCatalog'
+    description: 'principle missing group'
+    schema:
+      expect: invalid
+      cue-error: 'principles.0.group: incomplete value string'
+
+  - files: [test/test-data/bad-principle-missing-id.yaml]
+    definition: '#PrincipleCatalog'
+    description: 'principle missing id'
+    schema:
+      expect: invalid
+      cue-error: 'principles.0.id: incomplete value string'
+
+  - files: [test/test-data/bad-principle-missing-title.yaml]
+    definition: '#PrincipleCatalog'
+    description: 'principle missing title'
+    schema:
+      expect: invalid
+      cue-error: 'principles.0.title: incomplete value string'
 
   - files: [test/test-data/bad-risk-catalog-duplicate-rank.yaml]
     definition: '#RiskCatalog'
