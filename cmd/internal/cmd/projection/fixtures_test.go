@@ -44,6 +44,7 @@ var repoFixtures = []struct {
 	{"test/test-data/good-policy-risks.yaml", "Policy"},
 	{"test/test-data/good-policy-accepted-only-risks.yaml", "Policy"},
 	{"test/test-data/good-policy-applicability-groups.yaml", "Policy"},
+	{"test/test-data/good-policy-guidance-applicability.yaml", "Policy"},
 	{"test/test-data/good-policy-stakeholders.yaml", "Policy"},
 	{"test/test-data/good-mapping-document.yaml", "MappingDocument"},
 	{"test/test-data/good-aigf-nist-mapping.yaml", "MappingDocument"},

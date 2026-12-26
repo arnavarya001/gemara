@@ -650,6 +650,13 @@ fixtures:
       expect: invalid
       cue-error: 'imports.catalogs.0.applicability: incompatible list lengths'
 
+  - files: [test/test-data/bad-policy-empty-guidance-applicability.yaml]
+    definition: '#Policy'
+    description: 'guidance import with an empty applicability list'
+    schema:
+      expect: invalid
+      cue-error: 'imports.guidance.0.applicability: incompatible list lengths'
+
   - files: [test/test-data/bad-policy-invalid-scope.yaml]
     definition: '#Policy'
     description: 'policy with a dimension directly under scope instead of in or out'
@@ -1207,6 +1214,12 @@ fixtures:
   - files: [test/test-data/good-policy-applicability-groups.yaml]
     definition: '#Policy'
     description: 'policy adopting an applicability group from an imported catalog'
+    schema:
+      expect: ok
+
+  - files: [test/test-data/good-policy-guidance-applicability.yaml]
+    definition: '#Policy'
+    description: 'policy adopting an applicability group from imported guidance'
     schema:
       expect: ok
 

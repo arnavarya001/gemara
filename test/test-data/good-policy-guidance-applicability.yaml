@@ -1,0 +1,106 @@
+metadata:
+  id: "policy-with-guidance-applicability"
+  type: Policy
+  gemara-version: "1.1.0"
+  description: "Policy demonstrating adoption of specific applicability groups from imported guidance"
+  version: "1.0.0"
+  author:
+    id: security-team
+    name: "Security Team"
+    type: Human
+  mapping-references:
+    - id: "AIGF"
+      title: "AI Governance Framework"
+      version: "1.0.0"
+      url: "https://example.com/aigf"
+  applicability-groups:
+    - id: "production-ai"
+      title: "Production AI"
+      description: "Systems deploying AI models into production"
+    - id: "experimental-ai"
+      title: "Experimental AI"
+      description: "Systems used for research and experimentation"
+
+title: "Policy with Adopted Guidance Applicability Groups"
+stakeholders:
+  parties:
+    - id: ai-ethics-lead
+      name: AI Ethics Lead
+      type: Human
+      contact:
+        name: "AI Ethics Lead"
+        affiliation: "AI Governance"
+        email: "ai-ethics@example.com"
+    - id: ciso
+      name: Chief Information Security Officer
+      type: Human
+      contact:
+        name: "Chief Information Security Officer"
+        affiliation: "Executive Team"
+        email: "ciso@example.com"
+    - id: ml-lead
+      name: ML Engineering Lead
+      type: Human
+      contact:
+        name: "ML Engineering Lead"
+        affiliation: "Engineering"
+        email: "ml-lead@example.com"
+    - id: all-staff
+      name: All Staff
+      type: Group
+      contact:
+        name: "Staff Representative"
+  roles:
+    - id: ai-ethics-lead
+      title: AI Ethics Lead
+    - id: ciso
+      title: Chief Information Security Officer
+    - id: ml-lead
+      title: ML Engineering Lead
+    - id: all-staff
+      title: All Staff
+  assignments:
+    - role-id: ai-ethics-lead
+      party-ids: [ai-ethics-lead]
+    - role-id: ciso
+      party-ids: [ciso]
+    - role-id: ml-lead
+      party-ids: [ml-lead]
+    - role-id: all-staff
+      party-ids: [all-staff]
+
+contacts:
+  responsible:
+    - ai-ethics-lead
+  accountable:
+    - ciso
+  consulted:
+    - ml-lead
+  informed:
+    - all-staff
+
+scope:
+  in:
+    technologies:
+      - "Generative AI Systems"
+
+imports:
+  guidance:
+    - reference-id: "AIGF"
+      applicability:
+        - "production-ai"
+
+adherence:
+  evaluation-methods:
+    - id: "EV-AUTO-01"
+      type: "Behavioral"
+      mode: "Automated"
+      required: true
+      description: "Automated model alignment checks"
+  enforcement-methods:
+    - id: "EM-GATE-01"
+      type: "Gate"
+      mode: "Automated"
+      required: true
+      description: "Model release gate"
+  non-compliance: "Escalate to AI safety committee"
